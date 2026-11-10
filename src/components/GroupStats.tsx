@@ -13,7 +13,7 @@ export default function GroupStats() {
     },
     {
       icon: <Building2 style={{ width: '28px', height: '28px', color: '#9e1b23' }} />,
-      number: '9',
+      number: '5',
       title: 'Industries',
       desc: 'A diversified group spanning consulting, AI, food & beverages, education and more.',
     },
