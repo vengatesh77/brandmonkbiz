@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Lexend } from 'next/font/google';
+import Script from 'next/script';
 import './globals.css';
 import LenisProvider from '@/components/LenisProvider';
 
@@ -56,6 +57,19 @@ export default function RootLayout({
           fontWeight: 500,
         }}
       >
+        <Script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-JXT2PNKVZH"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-JXT2PNKVZH');
+          `}
+        </Script>
         {/* Lenis smooth-scroll — wraps everything, disabled when prefers-reduced-motion */}
         <LenisProvider>{children}</LenisProvider>
       </body>
